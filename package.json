@@ -1,6 +1,6 @@
 {
   "name": "grammy-paymos",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-runtime-dependency TypeScript grammY v1 Telegram Bot plugin for Paymos custodial crypto payment processing: PaymosFlavor (ctx.paymos), fail-closed checkout InlineKeyboardMarkup, dual-secret webhook middleware with replay protection and monotonic 9-state invoice reconciliation, DNS-pinned SSRF-hardened HMAC-SHA256 client, and O(N) secret redactor.",
   "type": "module",
   "license": "MIT",

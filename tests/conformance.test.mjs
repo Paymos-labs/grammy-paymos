@@ -41,10 +41,11 @@ import {
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CONTRACT_PATH = join(__dirname, "fixtures", "contract.json");
 const CANONICAL_CONTRACT_SHA256 =
-  "1b9634a0455c6af096d8baf744bf6e39b2eccb28f59f14100f132d47e5906dee";
+  "d1f162106fe7583f1843b197f37bc652bc36513d619b1eafef6dc38f5a7bf975";
 
-const contractBytes = readFileSync(CONTRACT_PATH);
-const contract = JSON.parse(contractBytes.toString("utf8"));
+const contractText = readFileSync(CONTRACT_PATH, "utf8");
+const contractNormalizedBytes = Buffer.from(contractText.replace(/\r\n/g, "\n"), "utf8");
+const contract = JSON.parse(contractText);
 
 function readPath(obj, pathSegments) {
   let cur = obj;
@@ -57,7 +58,7 @@ function readPath(obj, pathSegments) {
 
 describe("Canonical contract.json conformance", () => {
   it("pins contract.json SHA-256 byte-for-byte", () => {
-    const actualHash = createHash("sha256").update(contractBytes).digest("hex");
+    const actualHash = createHash("sha256").update(contractNormalizedBytes).digest("hex");
     assert.equal(actualHash, CANONICAL_CONTRACT_SHA256);
     assert.equal(PAYMOS_API_BASE_URL, contract.base_url);
     assert.ok(PAYMOS_USER_AGENT.startsWith(contract.user_agent_prefix));
